@@ -195,8 +195,7 @@ class JikiHome extends StatelessWidget {
                   mainAxisSpacing: 12,
                   childAspectRatio: 1.12,
                 ),
-        {
-                builder: (_) => index == 0
+        {, builder: (_) => index == 0
     ? const MarketPage()
     : SectionPage(section: section),
                   return InkWell(
