@@ -1,4 +1,4 @@
-
+import 'market_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -195,8 +195,10 @@ class JikiHome extends StatelessWidget {
                   mainAxisSpacing: 12,
                   childAspectRatio: 1.12,
                 ),
-                itemBuilder: (context, index) {
-                  final section = sections[index];
+        {
+                builder: (_) => index == 0
+    ? const MarketPage()
+    : SectionPage(section: section),
                   return InkWell(
                     borderRadius: BorderRadius.circular(20),
                     onTap: () {
