@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'market_page.dart';
+
 void main() {
   runApp(const JikiApp());
 }
@@ -130,8 +130,10 @@ class JikiHome extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () {},
-            icon: const Icon(Icons.account_circle_outlined,
-                color: Color(0xFFE8C779)),
+            icon: const Icon(
+              Icons.account_circle_outlined,
+              color: Color(0xFFE8C779),
+            ),
           ),
         ],
       ),
@@ -195,17 +197,18 @@ class JikiHome extends StatelessWidget {
                   mainAxisSpacing: 12,
                   childAspectRatio: 1.12,
                 ),
-        {, builder: (_) => index == 0
-    ? const MarketPage()
-    : SectionPage(section: section),
+                itemBuilder: (context, index) {
+                  final section = sections[index];
+
                   return InkWell(
                     borderRadius: BorderRadius.circular(20),
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              SectionPage(section: section),
+                          builder: (_) => index == 0
+                              ? const MarketPage()
+                              : SectionPage(section: section),
                         ),
                       );
                     },
@@ -221,8 +224,7 @@ class JikiHome extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(section.icon,
-                              color: section.color, size: 36),
+                          Icon(section.icon, color: section.color, size: 36),
                           const SizedBox(height: 12),
                           Text(
                             section.title,
@@ -349,8 +351,11 @@ class SectionPage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Icon(Icons.arrow_back_ios_new,
-                        color: section.color, size: 15),
+                    Icon(
+                      Icons.arrow_back_ios_new,
+                      color: section.color,
+                      size: 15,
+                    ),
                   ],
                 ),
               ),
